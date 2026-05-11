@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Manna Mission | Feeding Texas Communities</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --wheat:    #E8C97A;
+      --amber:    #C9821A;
+      --earth:    #5C3D1E;
+      --soil:     #2E1A0E;
+      --sage:     #6B8F5E;
+      --cream:    #FAF4E8;
+      --white:    #FFFFFF;
+      --shadow:   rgba(46,26,14,0.18);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--soil);
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.1rem 5vw;
+      background: rgba(250,244,232,0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(201,130,26,0.18);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.45rem; font-weight: 900;
+      color: var(--earth);
+      letter-spacing: -.02em;
+    }
+    .nav-logo span { color: var(--amber); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none; font-size: .9rem; font-weight: 500;
+      color: var(--soil); letter-spacing: .04em; text-transform: uppercase;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--amber); }
+    .nav-cta {
+      background: var(--amber); color: var(--white);
+      padding: .55rem 1.4rem; border-radius: 50px;
+      font-size: .85rem; font-weight: 600; letter-spacing: .06em;
+      text-decoration: none; text-transform: uppercase;
+      transition: background .2s, transform .15s;
+      box-shadow: 0 2px 12px rgba(201,130,26,0.3);
+    }
+    .nav-cta:hover { background: var(--earth); transform: translateY(-1px); }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr; align-items: center;
+      padding: 0 5vw; gap: 4rem;
+      background: linear-gradient(135deg, #FAF4E8 55%, #F0E2BF 100%);
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: -120px; right: -120px;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(232,201,122,.35) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute; bottom: -80px; left: 10%;
+      width: 380px; height: 380px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(107,143,94,.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-text { position: relative; z-index: 1; animation: fadeUp .9s ease both; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: rgba(201,130,26,.12); border: 1px solid rgba(201,130,26,.35);
+      color: var(--amber); border-radius: 50px;
+      font-size: .78rem; font-weight: 600; letter-spacing: .1em;
+      text-transform: uppercase; padding: .38rem 1rem;
+      margin-bottom: 1.6rem;
+    }
+    .hero-badge::before { content: '✦'; }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 6vw, 5.2rem);
+      line-height: 1.08; font-weight: 900;
+      color: var(--soil); margin-bottom: 1.4rem;
+    }
+    h1 em { font-style: italic; color: var(--amber); }
+    .hero-sub {
+      font-size: 1.08rem; color: var(--earth); line-height: 1.75;
+      max-width: 480px; margin-bottom: 2.4rem; font-weight: 400;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      display: inline-block;
+      background: var(--amber); color: var(--white);
+      padding: .85rem 2rem; border-radius: 50px;
+      font-size: 1rem; font-weight: 600; letter-spacing: .04em;
+      text-decoration: none; transition: all .2s;
+      box-shadow: 0 4px 20px rgba(201,130,26,0.35);
+    }
+    .btn-primary:hover { background: var(--earth); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(92,61,30,0.3); }
+    .btn-outline {
+      display: inline-block;
+      background: transparent; color: var(--earth);
+      border: 2px solid var(--earth);
+      padding: .82rem 1.9rem; border-radius: 50px;
+      font-size: 1rem; font-weight: 600; letter-spacing: .04em;
+      text-decoration: none; transition: all .2s;
+    }
+    .btn-outline:hover { background: var(--earth); color: var(--cream); }
+
+    /* hero illustration box */
+    .hero-visual {
+      position: relative; z-index: 1;
+      animation: fadeUp .9s .25s ease both;
+    }
+    .hero-img-wrap {
+      width: 100%; aspect-ratio: 4/3; border-radius: 24px;
+      overflow: hidden; position: relative;
+      box-shadow: 0 24px 60px var(--shadow);
+    }
+    .hero-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-img-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom right, rgba(232,201,122,.2), transparent);
+    }
+    .hero-stat-card {
+      position: absolute; bottom: -24px; left: -24px;
+      background: var(--white); border-radius: 16px;
+      padding: 1.1rem 1.4rem;
+      box-shadow: 0 12px 40px var(--shadow);
+      min-width: 160px;
+    }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem; font-weight: 900; color: var(--amber); line-height: 1;
+    }
+    .stat-label { font-size: .78rem; color: var(--earth); font-weight: 500; margin-top: .3rem; }
+    .hero-stat-card2 {
+      position: absolute; top: -20px; right: -20px;
+      background: var(--soil); color: var(--cream);
+      border-radius: 16px; padding: 1rem 1.3rem;
+      box-shadow: 0 12px 40px var(--shadow);
+    }
+    .hero-stat-card2 .stat-num { color: var(--wheat); font-size: 1.9rem; }
+    .hero-stat-card2 .stat-label { color: rgba(250,244,232,.7); }
+
+    /* ─── MISSION RIBBON ─── */
+    .ribbon {
+      background: var(--soil); color: var(--cream);
+      padding: 1.8rem 5vw; text-align: center;
+      overflow: hidden; position: relative;
+    }
+    .ribbon::before {
+      content: '❝';
+      font-family: 'Playfair Display', serif;
+      font-size: 5rem; color: rgba(232,201,122,.15);
+      position: absolute; left: 4vw; top: -10px; line-height: 1;
+    }
+    .ribbon p {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.65rem);
+      font-style: italic; font-weight: 400;
+      max-width: 820px; margin: 0 auto;
+      color: var(--wheat); line-height: 1.55;
+    }
+    .ribbon p strong { font-style: normal; font-weight: 700; color: var(--white); }
+
+    /* ─── STATS STRIP ─── */
+    .stats {
+      display: grid; grid-template-columns: repeat(4,1fr);
+      gap: 0; background: var(--amber);
+    }
+    .stat-item {
+      padding: 2.2rem 1.5rem; text-align: center;
+      border-right: 1px solid rgba(255,255,255,.25);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-item .big {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 4vw, 3.2rem); font-weight: 900;
+      color: var(--white); line-height: 1; display: block;
+    }
+    .stat-item .lbl { font-size: .85rem; color: rgba(255,255,255,.82); font-weight: 500; margin-top: .35rem; display: block; }
+
+    /* ─── ABOUT ─── */
+    .section { padding: 6rem 5vw; }
+    .section-tag {
+      display: inline-block;
+      font-size: .78rem; font-weight: 700; letter-spacing: .15em;
+      text-transform: uppercase; color: var(--amber);
+      margin-bottom: .9rem;
+    }
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem); font-weight: 900;
+      color: var(--soil); line-height: 1.15; margin-bottom: 1.2rem;
+    }
+    h2 span { color: var(--amber); }
+
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; align-items: center;
+    }
+    .about-body { font-size: 1.05rem; color: var(--earth); line-height: 1.8; }
+    .about-body p + p { margin-top: 1.2rem; }
+    .about-pillars {
+      margin-top: 2.2rem;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+    }
+    .pillar {
+      background: var(--white); border-radius: 14px;
+      padding: 1.2rem 1.3rem;
+      border-left: 4px solid var(--amber);
+      box-shadow: 0 4px 20px var(--shadow);
+    }
+    .pillar-icon { font-size: 1.5rem; margin-bottom: .45rem; }
+    .pillar-title { font-weight: 700; font-size: .95rem; color: var(--soil); }
+    .pillar-desc { font-size: .83rem; color: var(--earth); margin-top: .25rem; line-height: 1.5; }
+
+    .about-img-stack { position: relative; }
+    .img-main {
+      width: 100%; aspect-ratio: 3/4; border-radius: 20px;
+      object-fit: cover;
+      box-shadow: 0 20px 60px var(--shadow);
+    }
+    .img-accent {
+      position: absolute; bottom: -30px; right: -30px;
+      width: 55%; aspect-ratio: 1; border-radius: 16px;
+      object-fit: cover;
+      border: 5px solid var(--cream);
+      box-shadow: 0 12px 40px var(--shadow);
+    }
+
+    /* ─── PROGRAMS ─── */
+    .programs-bg { background: var(--soil); }
+    .programs-bg h2 { color: var(--cream); }
+    .programs-bg .section-tag { color: var(--wheat); }
+    .programs-bg p.lead {
+      font-size: 1.05rem; color: rgba(250,244,232,.7); max-width: 600px; line-height: 1.75;
+      margin-bottom: 3rem;
+    }
+    .programs-grid {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem;
+    }
+    .program-card {
+      background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1);
+      border-radius: 20px; padding: 2rem; position: relative; overflow: hidden;
+      transition: transform .25s, background .25s;
+    }
+    .program-card:hover { transform: translateY(-6px); background: rgba(255,255,255,.1); }
+    .program-card::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--amber), var(--wheat));
+    }
+    .prog-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      background: rgba(232,201,122,.18); display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; margin-bottom: 1.2rem;
+    }
+    .prog-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; font-weight: 700; color: var(--wheat); margin-bottom: .7rem;
+    }
+    .prog-desc { font-size: .9rem; color: rgba(250,244,232,.65); line-height: 1.7; }
+
+    /* ─── IMPACT ─── */
+    .impact-grid {
+      display: grid; grid-template-columns: 1.1fr 1fr; gap: 5rem; align-items: center;
+    }
+    .impact-list { margin-top: 1.8rem; display: flex; flex-direction: column; gap: 1rem; }
+    .impact-item {
+      display: flex; align-items: flex-start; gap: 1rem;
+      background: var(--white); border-radius: 14px; padding: 1.3rem;
+      box-shadow: 0 4px 20px var(--shadow);
+    }
+    .impact-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem; font-weight: 900; color: var(--amber);
+      line-height: 1; min-width: 56px;
+    }
+    .impact-text strong { display: block; font-weight: 700; font-size: .95rem; color: var(--soil); }
+    .impact-text span { font-size: .85rem; color: var(--earth); line-height: 1.5; }
+
+    .impact-visual {
+      background: var(--amber); border-radius: 24px;
+      padding: 2.5rem 2rem; text-align: center;
+      box-shadow: 0 20px 60px rgba(201,130,26,.35);
+      position: relative; overflow: hidden;
+    }
+    .impact-visual::before {
+      content: '';
+      position: absolute; top: -40px; right: -40px;
+      width: 200px; height: 200px; border-radius: 50%;
+      background: rgba(255,255,255,.12);
+    }
+    .impact-visual .big-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: 5rem; color: rgba(255,255,255,.25);
+      line-height: .8; margin-bottom: .5rem;
+    }
+    .impact-visual p {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.45rem; font-style: italic; font-weight: 400;
+      color: var(--white); line-height: 1.5;
+    }
+    .impact-visual .attr {
+      font-family: 'DM Sans', sans-serif;
+      font-size: .85rem; font-style: normal;
+      color: rgba(255,255,255,.75); margin-top: 1.4rem; font-weight: 500;
+    }
+    .texas-stamp {
+      display: inline-block; margin-top: 1.8rem;
+      border: 2px solid rgba(255,255,255,.5); border-radius: 50px;
+      padding: .5rem 1.2rem;
+      font-size: .8rem; font-weight: 700; letter-spacing: .12em;
+      text-transform: uppercase; color: rgba(255,255,255,.85);
+    }
+
+    /* ─── VOLUNTEER / DONATE ─── */
+    .cta-section {
+      background: linear-gradient(135deg, var(--soil) 0%, #1a0d05 100%);
+      padding: 6rem 5vw; text-align: center; position: relative; overflow: hidden;
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23e8c97a' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .cta-section h2 { color: var(--cream); position: relative; }
+    .cta-section h2 span { color: var(--wheat); }
+    .cta-section p {
+      font-size: 1.08rem; color: rgba(250,244,232,.7);
+      max-width: 560px; margin: 1.2rem auto 2.8rem; line-height: 1.75; position: relative;
+    }
+    .cta-cards {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 1.5rem; max-width: 900px; margin: 0 auto; position: relative;
+    }
+    .cta-card {
+      background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12);
+      border-radius: 20px; padding: 2rem;
+      transition: transform .25s, background .25s;
+    }
+    .cta-card:hover { transform: translateY(-5px); background: rgba(255,255,255,.12); }
+    .cta-card .icon { font-size: 2.2rem; margin-bottom: 1rem; }
+    .cta-card h3 { font-family: 'Playfair Display', serif; color: var(--wheat); font-size: 1.25rem; margin-bottom: .6rem; }
+    .cta-card p { font-size: .88rem; color: rgba(250,244,232,.6); margin: 0 0 1.3rem; }
+    .cta-card a {
+      display: inline-block; background: var(--amber); color: var(--white);
+      padding: .6rem 1.4rem; border-radius: 50px; font-size: .85rem; font-weight: 600;
+      text-decoration: none; transition: background .2s;
+    }
+    .cta-card a:hover { background: var(--wheat); color: var(--soil); }
+
+    /* ─── CONTACT ─── */
+    .contact-section {
+      background: var(--cream); padding: 5rem 5vw;
+    }
+    .contact-grid {
+      display: grid; grid-template-columns: 1.2fr 1fr; gap: 5rem; align-items: start;
+    }
+    .contact-info h2 { margin-bottom: 1.5rem; }
+    .contact-detail {
+      display: flex; gap: 1rem; align-items: flex-start;
+      margin-bottom: 1.3rem;
+    }
+    .contact-detail .icon-box {
+      width: 42px; height: 42px; border-radius: 10px;
+      background: rgba(201,130,26,.12); color: var(--amber);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0;
+    }
+    .contact-detail strong { display: block; font-weight: 700; color: var(--soil); font-size: .95rem; }
+    .contact-detail span { font-size: .88rem; color: var(--earth); }
+
+    .contact-form-wrap {
+      background: var(--white); border-radius: 20px;
+      padding: 2.2rem; box-shadow: 0 8px 40px var(--shadow);
+    }
+    .contact-form-wrap h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; font-weight: 700; color: var(--soil); margin-bottom: 1.5rem;
+    }
+    .form-group { margin-bottom: 1.1rem; }
+    label { display: block; font-size: .82rem; font-weight: 600; color: var(--earth); margin-bottom: .4rem; letter-spacing: .04em; }
+    input, textarea, select {
+      width: 100%; border: 1.5px solid rgba(92,61,30,.18);
+      border-radius: 10px; padding: .7rem .95rem;
+      font-family: 'DM Sans', sans-serif; font-size: .95rem; color: var(--soil);
+      background: var(--cream); transition: border-color .2s;
+      outline: none;
+    }
+    input:focus, textarea:focus, select:focus { border-color: var(--amber); background: var(--white); }
+    textarea { resize: vertical; min-height: 110px; }
+    .form-submit {
+      width: 100%; background: var(--amber); color: var(--white);
+      border: none; border-radius: 50px; padding: .85rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem; font-weight: 700; cursor: pointer;
+      transition: background .2s, transform .15s;
+      letter-spacing: .04em; text-transform: uppercase;
+    }
+    .form-submit:hover { background: var(--earth); transform: translateY(-1px); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--soil); color: rgba(250,244,232,.7);
+      padding: 3.5rem 5vw 2rem;
+    }
+    .footer-top {
+      display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 3rem; padding-bottom: 2.5rem;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+    .footer-brand .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; font-weight: 900; color: var(--wheat); margin-bottom: .8rem;
+    }
+    .footer-brand .logo span { color: var(--amber); }
+    .footer-brand p { font-size: .875rem; line-height: 1.7; max-width: 260px; }
+    .footer-col h4 {
+      font-size: .78rem; font-weight: 700; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--wheat); margin-bottom: 1rem;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: .5rem; }
+    .footer-col a { text-decoration: none; color: rgba(250,244,232,.6); font-size: .875rem; transition: color .2s; }
+    .footer-col a:hover { color: var(--wheat); }
+    .footer-bottom {
+      padding-top: 1.8rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-bottom p { font-size: .8rem; }
+    .social-links { display: flex; gap: .7rem; }
+    .social-btn {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: rgba(255,255,255,.08);
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none; color: rgba(250,244,232,.7);
+      font-size: .95rem; transition: background .2s, color .2s;
+    }
+    .social-btn:hover { background: var(--amber); color: var(--white); }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(32px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding-top: 6rem; gap: 2rem; }
+      .hero-visual { order: -1; }
+      .hero-stat-card { display: none; }
+      .about-grid, .impact-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .programs-grid { grid-template-columns: 1fr; }
+      .cta-cards { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: 1fr 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 520px) {
+      .stats { grid-template-columns: 1fr; }
+      .about-pillars { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ───────────────── NAV ───────────────── -->
+<nav>
+  <div class="nav-logo">Manna<span>Mission</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#programs">Programs</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#get-involved">Get Involved</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#get-involved" class="nav-cta">Donate Now</a>
+</nav>
+
+<!-- ───────────────── HERO ───────────────── -->
+<section class="hero" id="home">
+  <div class="hero-text">
+    <span class="hero-badge">Texas Social Organization</span>
+    <h1>Nourishing<br><em>Communities,</em><br>One Meal<br>at a Time</h1>
+    <p class="hero-sub">
+      Manna Mission is on a mission to bring affordable, abundant and nutritious food to impoverished Texas communities — the forgotten food deserts where hunger is a daily reality.
+    </p>
+    <div class="hero-actions">
+      <a href="#get-involved" class="btn-primary">Join Our Mission</a>
+      <a href="#programs" class="btn-outline">Our Programs</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-img-wrap">
+      <!-- Community food image via public Unsplash-compatible URL -->
+      <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?w=800&q=80" alt="Volunteers distributing food to families in Texas" />
+      <div class="hero-img-overlay"></div>
+    </div>
+    <div class="hero-stat-card">
+      <div class="stat-num">10K+</div>
+      <div class="stat-label">Families Served Monthly</div>
+    </div>
+    <div class="hero-stat-card2">
+      <div class="stat-num">TX</div>
+      <div class="stat-label">Statewide Reach</div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────── MISSION RIBBON ───────────────── -->
+<div class="ribbon">
+  <p>"To bring <strong>affordable, abundant and nutritious food</strong> to impoverished communities — the food deserts where families go without."</p>
+</div>
+
+<!-- ───────────────── STATS ───────────────── -->
+<div class="stats">
+  <div class="stat-item">
+    <span class="big">500K+</span>
+    <span class="lbl">Meals Distributed</span>
+  </div>
+  <div class="stat-item">
+    <span class="big">30+</span>
+    <span class="lbl">Communities Served</span>
+  </div>
+  <div class="stat-item">
+    <span class="big">1,200</span>
+    <span class="lbl">Dedicated Volunteers</span>
+  </div>
+  <div class="stat-item">
+    <span class="big">15</span>
+    <span class="lbl">Texas Counties Reached</span>
+  </div>
+</div>
+
+<!-- ───────────────── ABOUT ───────────────── -->
+<section class="section" id="about">
+  <div class="about-grid">
+    <div>
+      <span class="section-tag reveal">Who We Are</span>
+      <h2 class="reveal">Fighting Hunger<br>Across <span>Texas</span></h2>
+      <div class="about-body reveal">
+        <p>
+          Manna Mission is a Texas-based nonprofit social organization dedicated to closing the gap between food abundance and food insecurity. We believe no family should go hungry — especially not in one of the most agriculturally rich states in the nation.
+        </p>
+        <p>
+          We partner with local farmers, food banks, churches, and community organizations to deliver fresh, healthy food directly into the hands of families living in food deserts — areas where access to affordable, nutritious food is limited or nonexistent.
+        </p>
+        <p>
+          Founded by neighbors who saw a need, Manna Mission has grown into a statewide movement powered by compassion, volunteers, and community partnership.
+        </p>
+      </div>
+      <div class="about-pillars reveal">
+        <div class="pillar">
+          <div class="pillar-icon">🌾</div>
+          <div class="pillar-title">Affordable</div>
+          <div class="pillar-desc">We source and distribute food at little to no cost to those in need.</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">🥦</div>
+          <div class="pillar-title">Nutritious</div>
+          <div class="pillar-desc">Fresh produce and healthy staples — not just calories, but wellness.</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">🤝</div>
+          <div class="pillar-title">Community-Led</div>
+          <div class="pillar-desc">Local volunteers and partners know their neighbors best.</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">🗺️</div>
+          <div class="pillar-title">Reaching Deserts</div>
+          <div class="pillar-desc">We go where grocery stores don't — deep into underserved areas.</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-img-stack reveal">
+      <img class="img-main" src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=600&q=80" alt="Volunteer handing food box to family"/>
+      <img class="img-accent" src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=400&q=80" alt="Fresh vegetables being distributed"/>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────── PROGRAMS ───────────────── -->
+<section class="section programs-bg" id="programs">
+  <span class="section-tag reveal">What We Do</span>
+  <h2 class="reveal">Our Programs</h2>
+  <p class="lead reveal">Every initiative is designed to meet communities where they are — with dignity, consistency, and care.</p>
+  <div class="programs-grid">
+    <div class="program-card reveal">
+      <div class="prog-icon">🚐</div>
+      <div class="prog-title">Mobile Food Pantry</div>
+      <p class="prog-desc">Our refrigerated trucks bring fresh produce, dairy, and proteins directly into food desert neighborhoods on a weekly schedule — no application required.</p>
+    </div>
+    <div class="program-card reveal">
+      <div class="prog-icon">📦</div>
+      <div class="prog-title">Family Food Boxes</div>
+      <p class="prog-desc">Monthly boxes packed with shelf-stable staples, fresh fruit, and vegetables are distributed to registered families across 15 Texas counties.</p>
+    </div>
+    <div class="program-card reveal">
+      <div class="prog-icon">🌱</div>
+      <div class="prog-title">Community Gardens</div>
+      <p class="prog-desc">We build and maintain neighborhood gardens, teaching sustainable growing skills and providing fresh produce year-round to local residents.</p>
+    </div>
+    <div class="program-card reveal">
+      <div class="prog-icon">🍳</div>
+      <div class="prog-title">Nutrition Education</div>
+      <p class="prog-desc">Free cooking classes and nutrition workshops empower families to make the most of available foods and build lasting healthy habits.</p>
+    </div>
+    <div class="program-card reveal">
+      <div class="prog-icon">🏫</div>
+      <div class="prog-title">School Meal Support</div>
+      <p class="prog-desc">Weekend meal kits for school children in food-insecure households ensure kids don't go hungry when school cafeterias are closed.</p>
+    </div>
+    <div class="program-card reveal">
+      <div class="prog-icon">👴</div>
+      <div class="prog-title">Senior Nutrition</div>
+      <p class="prog-desc">Door-to-door delivery of nutritious meals for elderly residents who lack transportation or mobility access to food resources.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────── IMPACT ───────────────── -->
+<section class="section" id="impact">
+  <div class="impact-grid">
+    <div>
+      <span class="section-tag reveal">Our Impact</span>
+      <h2 class="reveal">Real Change in<br><span>Real Communities</span></h2>
+      <div class="impact-list">
+        <div class="impact-item reveal">
+          <div class="impact-num">01</div>
+          <div class="impact-text">
+            <strong>Closing the Food Desert Gap</strong>
+            <span>Serving communities where the nearest grocery store is 10+ miles away, reaching families who've had no access to fresh food for years.</span>
+          </div>
+        </div>
+        <div class="impact-item reveal">
+          <div class="impact-num">02</div>
+          <div class="impact-text">
+            <strong>Reducing Childhood Hunger</strong>
+            <span>Over 3,000 children enrolled in our school support programs receive nutritious weekend meals every week of the school year.</span>
+          </div>
+        </div>
+        <div class="impact-item reveal">
+          <div class="impact-num">03</div>
+          <div class="impact-text">
+            <strong>Local Economic Empowerment</strong>
+            <span>We partner with Texas-based small farmers and suppliers, keeping dollars in the community while ensuring food quality and freshness.</span>
+          </div>
+        </div>
+        <div class="impact-item reveal">
+          <div class="impact-num">04</div>
+          <div class="impact-text">
+            <strong>Dignified Access</strong>
+            <span>No proof of income, no lengthy applications — our model is built on trust, respect, and community-centered service.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="impact-visual">
+        <div class="big-quote">"</div>
+        <p>Manna Mission changed everything for our family. For the first time, my kids had fresh vegetables on the table every single week.</p>
+        <p class="attr">— Maria T., Dallas Community Member</p>
+        <div class="texas-stamp">⭐ Proudly Serving Texas</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────── GET INVOLVED ───────────────── -->
+<section class="cta-section" id="get-involved">
+  <span class="section-tag" style="color: var(--wheat);">Take Action</span>
+  <h2>Be Part of the<br><span>Manna Mission</span></h2>
+  <p>Whether you give your time, talents, or treasure — every act of generosity puts food on a Texas family's table.</p>
+  <div class="cta-cards">
+    <div class="cta-card">
+      <div class="icon">💛</div>
+      <h3>Donate</h3>
+      <p>Your financial gift funds food sourcing, delivery, and community programs for families in need.</p>
+      <a href="#contact">Give Today</a>
+    </div>
+    <div class="cta-card">
+      <div class="icon">🙌</div>
+      <h3>Volunteer</h3>
+      <p>Join our 1,200+ volunteers at food drives, distribution days, and community garden events.</p>
+      <a href="#contact">Sign Up</a>
+    </div>
+    <div class="cta-card">
+      <div class="icon">🤝</div>
+      <h3>Partner With Us</h3>
+      <p>Businesses, churches, and organizations — let's collaborate to multiply our community impact.</p>
+      <a href="#contact">Get In Touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────── CONTACT ───────────────── -->
+<section class="contact-section" id="contact">
+  <div class="contact-grid">
+    <div class="contact-info">
+      <span class="section-tag reveal">Contact Us</span>
+      <h2 class="reveal">Let's Work<br><span>Together</span></h2>
+      <p style="color:var(--earth);line-height:1.75;margin-bottom:2rem;" class="reveal">
+        Whether you need food assistance, want to volunteer, or are looking to partner — we'd love to hear from you. No family should go hungry in Texas.
+      </p>
+      <div class="contact-detail reveal">
+        <div class="icon-box">📍</div>
+        <div>
+          <strong>Location</strong>
+          <span>Texas, United States (Multiple Counties)</span>
+        </div>
+      </div>
+      <div class="contact-detail reveal">
+        <div class="icon-box">✉️</div>
+        <div>
+          <strong>Email Us</strong>
+          <span>info@mannamission.org</span>
+        </div>
+      </div>
+      <div class="contact-detail reveal">
+        <div class="icon-box">📞</div>
+        <div>
+          <strong>Call Us</strong>
+          <span>(800) MANNA-TX  |  Mon–Fri 9am–5pm</span>
+        </div>
+      </div>
+      <div class="contact-detail reveal">
+        <div class="icon-box">🕐</div>
+        <div>
+          <strong>Food Distribution Hours</strong>
+          <span>See our programs page for weekly schedule by county</span>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form-wrap reveal">
+      <h3>Send a Message</h3>
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" placeholder="Your name"/>
+      </div>
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="you@email.com"/>
+      </div>
+      <div class="form-group">
+        <label for="topic">I want to…</label>
+        <select id="topic">
+          <option value="">Select a topic</option>
+          <option>Donate</option>
+          <option>Volunteer</option>
+          <option>Partner / Sponsor</option>
+          <option>Request Food Assistance</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="message">Message</label>
+        <textarea id="message" placeholder="Tell us how you'd like to help or what you need..."></textarea>
+      </div>
+      <button class="form-submit" onclick="handleSubmit()">Send Message →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────── FOOTER ───────────────── -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo">Manna<span>Mission</span></div>
+      <p>Bringing affordable, abundant, and nutritious food to Texas communities — one family, one meal, one desert at a time.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Organization</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#programs">Our Programs</a></li>
+        <li><a href="#impact">Our Impact</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Get Involved</h4>
+      <ul>
+        <li><a href="#get-involved">Donate</a></li>
+        <li><a href="#get-involved">Volunteer</a></li>
+        <li><a href="#get-involved">Corporate Partners</a></li>
+        <li><a href="#get-involved">Church Partners</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="#">Find Food Near Me</a></li>
+        <li><a href="#">Volunteer Calendar</a></li>
+        <li><a href="#">Annual Report</a></li>
+        <li><a href="#">Press &amp; Media</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Manna Mission. All rights reserved. A Texas 501(c)(3) Nonprofit Organization.</p>
+    <div class="social-links">
+      <a href="#" class="social-btn" title="Facebook">f</a>
+      <a href="#" class="social-btn" title="Instagram">ig</a>
+      <a href="#" class="social-btn" title="Twitter/X">𝕏</a>
+      <a href="#" class="social-btn" title="YouTube">▶</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Form submit placeholder
+  function handleSubmit() {
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    if (!name || !email) {
+      alert('Please fill in your name and email address.');
+      return;
+    }
+    alert('Thank you, ' + name + '! We\'ll be in touch soon. 🌾\n\nGod bless you for reaching out to Manna Mission.');
+    document.getElementById('name').value = '';
+    document.getElementById('email').value = '';
+    document.getElementById('message').value = '';
+    document.getElementById('topic').value = '';
+  }
+</script>
+</body>
+</html>
